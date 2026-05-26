@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ============================================================
+       WEBTRU CMP — INSERT SCRIPT TAG HERE
+       Place the webtru CMP script tag below this comment.
+       It must load BEFORE GTM and before consent.js
+       ============================================================ -->
+
+  <!-- Google Tag Manager — Consent Mode v2 defaults set in consent.js -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TEST"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本ニュース速報 | Japan News Flash</title>
+  <meta name="description" content="日本と世界の最新ニュースを速報でお届けします。政治・経済・テクノロジー・スポーツ・エンタメ情報を随時更新。">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/consent.js" defer></script>
+  <script src="js/intentiq.js" defer></script>
+  <script src="js/debug.js" defer></script>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TEST" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="name">日本ニュース速報</span>
+      <span class="tagline">信頼できる情報をいち早くお届け</span>
+    </a>
+    <div class="header-date" id="header-date"></div>
+  </div>
+  <nav class="site-nav" aria-label="メインナビゲーション">
+    <ul>
+      <li><a href="index.html" class="active">ニュース</a></li>
+      <li><a href="article.html">経済</a></li>
+      <li><a href="article.html">テクノロジー</a></li>
+      <li><a href="article.html">スポーツ</a></li>
+      <li><a href="article.html">エンタメ</a></li>
+      <li><a href="article.html">地域</a></li>
+      <li><a href="privacy.html">プライバシー</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================================================
+     BREAKING NEWS TICKER
+     ============================================================ -->
+<div class="ticker-wrap" role="marquee" aria-label="速報ニュース">
+  <span class="ticker-label">速 報</span>
+  <div class="ticker-inner">
+    <span class="ticker-track">
+      東京都内で震度3の地震を観測　震源地は千葉県北西部、津波の心配なし&ensp;｜&ensp;
+      日経平均株価が一時39,000円台を突破、半導体関連株を中心に買い進む&ensp;｜&ensp;
+      新しいプライバシー法が国会で審議入り、企業のデータ管理強化が焦点&ensp;｜&ensp;
+      政府、デジタル田園都市国家構想の新たな補助金を発表&ensp;｜&ensp;
+      東京-大阪間の新幹線が一時運転見合わせ、現在は平常運転に復旧
+    </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<div class="page-body">
+  <main>
+    <h2 class="section-heading">最新ニュース</h2>
+    <div class="news-grid">
+
+      <!-- Card 1 -->
+      <article class="news-card">
+        <a href="article.html">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/privacy/400/225" alt="個人情報保護法改正案" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-cat">政治</span>
+            <h3 class="card-headline">個人情報保護法改正案、衆議院で審議開始――企業への新たな義務付けが焦点</h3>
+            <div class="card-meta">
+              <time datetime="2024-01-15">2024年1月15日</time>
+              <span class="dot">政治・法律</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="news-card">
+        <a href="article.html">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/tech2024/400/225" alt="テクノロジー大手データ活用" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-cat tech">テクノロジー</span>
+            <h3 class="card-headline">テクノロジー大手、日本市場でのデータ活用方針を発表――ユーザーの同意取得を強化</h3>
+            <div class="card-meta">
+              <time datetime="2024-01-14">2024年1月14日</time>
+              <span class="dot">テクノロジー</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="news-card">
+        <a href="article.html">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/olympic/400/225" alt="東京オリンピック施設活用" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-cat sports">スポーツ</span>
+            <h3 class="card-headline">東京オリンピック施設の活用計画が決定――都内競技場を地域スポーツ拠点に転換</h3>
+            <div class="card-meta">
+              <time datetime="2024-01-13">2024年1月13日</time>
+              <span class="dot">スポーツ</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="news-card">
+        <a href="article.html">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/ev2024/400/225" alt="電気自動車普及率" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-cat eco">経済</span>
+            <h3 class="card-headline">電気自動車の普及率、今年度中に10%超えの見通し――充電インフラ整備が加速</h3>
+            <div class="card-meta">
+              <time datetime="2024-01-12">2024年1月12日</time>
+              <span class="dot">経済・産業</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="news-card">
+        <a href="article.html">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/aimedical/400/225" alt="AI医療診断" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-cat tech">テクノロジー</span>
+            <h3 class="card-headline">AIによる医療診断、厚生労働省が指針を策定――精度向上と安全性確保を両立</h3>
+            <div class="card-meta">
+              <time datetime="2024-01-11">2024年1月11日</time>
+              <span class="dot">テクノロジー・医療</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="news-card">
+        <a href="article.html">
+          <div class="card-img">
+            <img src="https://picsum.photos/seed/digitalyen/400/225" alt="デジタル円実証実験" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-cat eco">経済</span>
+            <h3 class="card-headline">デジタル円の実証実験、2025年度に本格化――日本銀行が中間報告を公表</h3>
+            <div class="card-meta">
+              <time datetime="2024-01-10">2024年1月10日</time>
+              <span class="dot">経済・金融</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+    </div><!-- /news-grid -->
+  </main>
+
+  <!-- ============================================================
+       SIDEBAR
+       ============================================================ -->
+  <aside class="sidebar">
+
+    <!-- Ranking -->
+    <div class="sidebar-box">
+      <div class="sidebar-title red">🔥 ランキング</div>
+      <ol class="ranking-list">
+        <li class="ranking-item">
+          <span class="rank-num top3">1</span>
+          <a href="article.html">個人情報保護法改正案、衆議院で審議開始</a>
+        </li>
+        <li class="ranking-item">
+          <span class="rank-num top3">2</span>
+          <a href="article.html">日経平均が39,000円台突破、バブル後最高値更新</a>
+        </li>
+        <li class="ranking-item">
+          <span class="rank-num top3">3</span>
+          <a href="article.html">AIによる医療診断指針を厚労省が策定へ</a>
+        </li>
+        <li class="ranking-item">
+          <span class="rank-num">4</span>
+          <a href="article.html">デジタル円の実証実験が2025年度に本格化</a>
+        </li>
+        <li class="ranking-item">
+          <span class="rank-num">5</span>
+          <a href="article.html">電気自動車普及率10%突破の見通し</a>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Weather -->
+    <div class="sidebar-box">
+      <div class="sidebar-title">🌤 今日の天気</div>
+      <div class="weather-box">
+        <div class="weather-city">東京都 · 2024年1月15日</div>
+        <div class="weather-main">
+          <div class="weather-icon">⛅</div>
+          <div>
+            <div class="weather-temp">12<sup>°C</sup></div>
+          </div>
+        </div>
+        <div class="weather-desc">晴れ時々くもり</div>
+        <div class="weather-detail">
+          <span>💧 湿度 45%</span>
+          <span>💨 北西 8m/s</span>
+          <span>🌂 降水 10%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stocks -->
+    <div class="sidebar-box">
+      <div class="sidebar-title">📈 株価・指標</div>
+      <div class="stock-list">
+        <div class="stock-row">
+          <div>
+            <div>日経平均</div>
+            <div class="stock-name">Nikkei 225</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stock-val">39,124.35</div>
+            <div class="stock-chg up">▲ +284.76 (+0.73%)</div>
+          </div>
+        </div>
+        <div class="stock-row">
+          <div>
+            <div>TOPIX</div>
+            <div class="stock-name">東証株価指数</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stock-val">2,714.62</div>
+            <div class="stock-chg up">▲ +18.40 (+0.68%)</div>
+          </div>
+        </div>
+        <div class="stock-row">
+          <div>
+            <div>ドル円</div>
+            <div class="stock-name">USD/JPY</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stock-val">147.82</div>
+            <div class="stock-chg down">▼ -0.34 (-0.23%)</div>
+          </div>
+        </div>
+        <div class="stock-row">
+          <div>
+            <div>WTI原油</div>
+            <div class="stock-name">Crude Oil</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="stock-val">$72.48</div>
+            <div class="stock-chg up">▲ +0.92 (+1.28%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div><!-- /page-body -->
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>このサイトについて</h4>
+      <ul>
+        <li><a href="#">編集方針</a></li>
+        <li><a href="#">会社概要</a></li>
+        <li><a href="#">採用情報</a></li>
+        <li><a href="#">広告掲載について</a></li>
+        <li><a href="#">お問い合わせ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>コンテンツ</h4>
+      <ul>
+        <li><a href="index.html">ニュース</a></li>
+        <li><a href="article.html">経済</a></li>
+        <li><a href="article.html">テクノロジー</a></li>
+        <li><a href="article.html">スポーツ</a></li>
+        <li><a href="article.html">エンタメ</a></li>
+        <li><a href="article.html">地域</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>プライバシー</h4>
+      <ul>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
+        <li><a href="privacy.html">外部送信規律</a></li>
+        <li><a href="privacy.html">クッキーポリシー</a></li>
+        <li><a href="privacy.html" onclick="window.resetConsent && window.resetConsent(); return false;">Cookie Settings</a></li>
+        <li><a href="#">利用規約</a></li>
+        <li><a href="#">特定商取引法表記</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>会社情報</h4>
+      <ul>
+        <li><a href="#">株式会社日本ニュース速報</a></li>
+        <li><a href="#">東京都千代田区大手町1-1-1</a></li>
+        <li><a href="#">TEL: 03-XXXX-XXXX</a></li>
+        <li><a href="#">press@japannews.example.jp</a></li>
+        <li><a href="#">登録番号: XXXXXXXX</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 日本ニュース速報. All rights reserved.</span>
+    <span>プレスリリース配信 | RSS | サイトマップ</span>
+  </div>
+</footer>
+
+<script>
+  // Set header date
+  const now = new Date();
+  const opts = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+  document.getElementById('header-date').textContent = now.toLocaleDateString('ja-JP', opts);
+</script>
+
+</body>
+</html>

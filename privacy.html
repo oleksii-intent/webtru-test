@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
 
-  <!-- ============================================================
-       WEBTRU CMP — INSERT SCRIPT TAG HERE
-       Place the webtru CMP script tag below this comment.
-       It must load BEFORE GTM and before consent.js
-       ============================================================ -->
+  <!-- CookieHub CMP -->
+  <script src="https://dash.cookiehub.com/dev/3abd7053.js"></script>
+  <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function(event) {
+    var cpm = {};
+    window.cookiehub.load(cpm);
+  });
+  </script>
 
   <!-- Google Tag Manager — Consent Mode v2 defaults set in consent.js -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TEST"></script>

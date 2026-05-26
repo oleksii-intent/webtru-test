@@ -41,128 +41,51 @@
   };
 
   // ============================================================
-  // Check TCF consent for vendor 1323
+  // CookieHub consent check + IIQ fire logic
   // ============================================================
-  function checkTCFConsent(callback) {
-    if (typeof window.__tcfapi !== 'function') {
-      console.log('[IIQ] __tcfapi not available yet');
-      callback(false, 'no_tcfapi');
-      return;
+  function checkConsentAndInitIIQ() {
+    window.IIQStatus.lastCheck = new Date().toISOString();
+
+    if (window.cookiehub && window.cookiehub.hasConsented('analytics')) {
+      console.log('[IIQ] ✅ CookieHub consent confirmed — firing IIQ');
+      window.IIQStatus.status = 'firing';
+      window.IIQStatus.reason = 'CookieHub consent OK — sending data...';
+      window.intentIQState = 'FIRED';
+      if (window.DebugPanel) window.DebugPanel.update();
+
+      // Mock API call — intercepted by fetch wrapper above
+      fetch('https://api.intentiq.com/mock', {
+        method: 'POST',
+        body: JSON.stringify({ pcid: 'test123', partner: IIQ_CONFIG.partnerId })
+      }).catch(function() {});
+
+    } else {
+      console.log('[IIQ] 🚫 BLOCKED — waiting for CookieHub consent');
+      window.IIQStatus.status = 'blocked';
+      window.IIQStatus.reason = 'BLOCKED — waiting for CookieHub consent';
+      window.intentIQState = 'BLOCKED';
+      if (window.DebugPanel) window.DebugPanel.update();
     }
 
-    window.__tcfapi('getTCData', 2, function(tcData, success) {
-      if (!success) {
-        callback(false, 'tcfapi_error');
-        return;
-      }
-
-      const vendorConsent = tcData.vendor && tcData.vendor.consents && tcData.vendor.consents[IIQ_CONFIG.vendorId];
-      const gdprApplies = tcData.gdprApplies;
-
-      window.IIQStatus.consentValue = vendorConsent;
-      window.IIQStatus.lastCheck = new Date().toISOString();
-
-      console.log('[IIQ] TCF check → gdprApplies:', gdprApplies, '| vendor[1323]:', vendorConsent);
-
-      if (!gdprApplies) {
-        // GDPR doesn't apply — can fire without TCF consent
-        callback(true, 'gdpr_not_applicable');
-      } else if (vendorConsent) {
-        callback(true, 'consent_granted');
-      } else {
-        callback(false, 'consent_denied');
-      }
-    });
+    if (typeof updateDebugPanel === 'function') updateDebugPanel();
   }
 
-  // ============================================================
-  // Fire IIQ (mock — simulates the real IntentIQ script behavior)
-  // ============================================================
-  function fireIIQ() {
-    console.log('[IIQ] 🚀 Firing IntentIQ with partner ID:', IIQ_CONFIG.partnerId);
-    window.IIQStatus.status = 'firing';
-    window.IIQStatus.reason = 'Sending profile data...';
+  // Check on DOMContentLoaded
+  document.addEventListener('DOMContentLoaded', checkConsentAndInitIIQ);
 
-    // Simulate the real IIQ API call
-    const params = new URLSearchParams({
-      pid: IIQ_CONFIG.partnerId,
-      mct: 1,
-      dpn: encodeURIComponent(window.location.hostname),
-      du: encodeURIComponent(window.location.href),
-      iiqidtype: 'PCID',
-      iiqpcid: 'mock-pcid-' + Math.random().toString(36).substr(2, 9)
-    });
-
-    // This will be intercepted by our fetch mock above
-    fetch(IIQ_CONFIG.apiEndpoint + '?' + params.toString(), {
-      method: 'GET',
-      mode: 'no-cors'
-    }).then(function() {
-      console.log('[IIQ] ✅ Profile data sent successfully (mocked)');
-      window.IIQStatus.status = 'fired';
-      window.IIQStatus.reason = 'Data sent to api.intentiq.com ✅';
-      if (window.DebugPanel) window.DebugPanel.update();
-    }).catch(function(err) {
-      console.log('[IIQ] ❌ Error sending profile data:', err);
-      window.IIQStatus.status = 'error';
-      window.IIQStatus.reason = 'fetch error: ' + err.message;
-      if (window.DebugPanel) window.DebugPanel.update();
-    });
-  }
-
-  // ============================================================
-  // Main initialization logic
-  // ============================================================
-  function initIIQ() {
-    console.log('[IIQ] Initializing — checking consent before firing...');
-
-    checkTCFConsent(function(hasConsent, reason) {
-      if (hasConsent) {
-        console.log('[IIQ] ✅ Consent confirmed (' + reason + ') — firing IIQ');
-        window.IIQStatus.status = 'firing';
-        window.IIQStatus.reason = 'Consent OK — firing now';
-        if (window.DebugPanel) window.DebugPanel.update();
-        fireIIQ();
-      } else {
-        console.log('[IIQ] 🚫 BLOCKED — ' + reason + ' — waiting for consent');
-        window.IIQStatus.status = 'blocked';
-        window.IIQStatus.reason = 'BLOCKED — ' + reason;
-        if (window.DebugPanel) window.DebugPanel.update();
-      }
-    });
-  }
-
-  // ============================================================
-  // Event listeners
-  // ============================================================
-  // Listen for CMP decision
+  // Also re-check when CookieHub fires consent decision (via ConsentManager bridge)
   window.addEventListener('cmp:consentDecision', function(e) {
     console.log('[IIQ] Received consent decision event:', e.detail.decision);
     if (e.detail.granted) {
-      console.log('[IIQ] Consent granted — firing IIQ now');
-      fireIIQ();
+      // Re-run check now that consent is granted
+      checkConsentAndInitIIQ();
     } else {
       window.IIQStatus.status = 'blocked';
-      window.IIQStatus.reason = 'User rejected consent';
+      window.IIQStatus.reason = 'User rejected consent via CookieHub';
+      window.intentIQState = 'BLOCKED';
       console.log('[IIQ] Consent rejected — IIQ will not fire');
       if (window.DebugPanel) window.DebugPanel.update();
     }
-  });
-
-  // Wait for CMP to be ready, then check
-  window.addEventListener('cmp:loaded', function() {
-    console.log('[IIQ] CMP loaded event received — running consent check');
-    initIIQ();
-  });
-
-  // Fallback: try after DOM ready if CMP event never fires
-  document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(function() {
-      if (window.IIQStatus.status === 'pending') {
-        console.log('[IIQ] Fallback init — CMP event not received, checking now');
-        initIIQ();
-      }
-    }, 2000);
   });
 
   // ============================================================

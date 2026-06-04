@@ -41,28 +41,48 @@
   };
 
   // ============================================================
-  // CookieHub consent check + IIQ fire logic
+  // CookieScript consent check + IIQ fire logic
   // ============================================================
   function checkConsentAndInitIIQ() {
     window.IIQStatus.lastCheck = new Date().toISOString();
+    var hasConsent = false;
 
-    if (window.cookiehub && window.cookiehub.hasConsented('analytics')) {
-      console.log('[IIQ] ✅ CookieHub consent confirmed — firing IIQ');
+    // Check CookieScript consent state
+    if (window.CookieScript && window.CookieScript.instance) {
+      var state = window.CookieScript.instance.currentState();
+      hasConsent = state.action === 'accept' ||
+                   (state.categories &&
+                    (state.categories.indexOf('targeting') !== -1 ||
+                     state.categories.indexOf('analytics') !== -1));
+      window.IIQStatus.consentValue = hasConsent;
+      console.log('[IIQ] CookieScript state:', state.action, '| categories:', state.categories);
+    } else {
+      console.log('[IIQ] CookieScript not yet available');
+    }
+
+    if (hasConsent) {
+      console.log('[IIQ] ✅ CookieScript consent confirmed — firing IIQ');
       window.IIQStatus.status = 'firing';
-      window.IIQStatus.reason = 'CookieHub consent OK — sending data...';
+      window.IIQStatus.reason = 'CookieScript consent OK — sending data...';
       window.intentIQState = 'FIRED';
       if (window.DebugPanel) window.DebugPanel.update();
 
       // Mock API call — intercepted by fetch wrapper above
       fetch('https://api.intentiq.com/mock', {
         method: 'POST',
-        body: JSON.stringify({ pcid: 'test123', partner: IIQ_CONFIG.partnerId })
-      }).catch(function() {});
+        body: JSON.stringify({
+          pcid: 'test123',
+          partner: IIQ_CONFIG.partnerId,
+          url: window.location.href
+        })
+      }).catch(function() {
+        console.log('[IIQ] 📡 Mock POST to api.intentiq.com sent');
+      });
 
     } else {
-      console.log('[IIQ] 🚫 BLOCKED — waiting for CookieHub consent');
+      console.log('[IIQ] 🚫 BLOCKED — waiting for CookieScript consent');
       window.IIQStatus.status = 'blocked';
-      window.IIQStatus.reason = 'BLOCKED — waiting for CookieHub consent';
+      window.IIQStatus.reason = 'BLOCKED — waiting for CookieScript consent';
       window.intentIQState = 'BLOCKED';
       if (window.DebugPanel) window.DebugPanel.update();
     }
@@ -70,18 +90,22 @@
     if (typeof updateDebugPanel === 'function') updateDebugPanel();
   }
 
-  // Check on DOMContentLoaded
-  document.addEventListener('DOMContentLoaded', checkConsentAndInitIIQ);
+  // Expose globally so consent.js listeners can call it
+  window.checkConsentAndInitIIQ = checkConsentAndInitIIQ;
 
-  // Also re-check when CookieHub fires consent decision (via ConsentManager bridge)
+  // Check on page load (with delay to let CookieScript initialise)
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(checkConsentAndInitIIQ, 1000);
+  });
+
+  // Re-check on ConsentManager bridge events (CookieScriptAccept/Reject bridge)
   window.addEventListener('cmp:consentDecision', function(e) {
     console.log('[IIQ] Received consent decision event:', e.detail.decision);
     if (e.detail.granted) {
-      // Re-run check now that consent is granted
       checkConsentAndInitIIQ();
     } else {
       window.IIQStatus.status = 'blocked';
-      window.IIQStatus.reason = 'User rejected consent via CookieHub';
+      window.IIQStatus.reason = 'User rejected consent via CookieScript';
       window.intentIQState = 'BLOCKED';
       console.log('[IIQ] Consent rejected — IIQ will not fire');
       if (window.DebugPanel) window.DebugPanel.update();

@@ -87,7 +87,7 @@
       if (window.DebugPanel) window.DebugPanel.update();
     },
 
-    // Read euconsent-v2 cookie (set by real TCF CMP like CookieHub)
+    // Read euconsent-v2 cookie (set by real TCF CMP like CookieScript)
     getEuConsent: function() {
       const match = document.cookie.match(/euconsent-v2=([^;]+)/);
       return match ? decodeURIComponent(match[1]) : null;
@@ -95,28 +95,37 @@
   };
 
   // ============================================================
-  // CookieHub consent event listeners
+  // CookieScript consent event listeners
   // ============================================================
-  window.addEventListener("load", function() {
-    if (window.cookiehub) {
-      window.cookiehub.on('allow', function(category) {
-        if (category === 'analytics') {
-          console.log('[CookieHub] ✅ Consent granted for: ' + category);
-          window.ConsentManager.updateConsent('accepted');
-          window.intentIQState = 'CONSENT_GRANTED';
-          if (typeof updateDebugPanel === 'function') updateDebugPanel();
-        }
-      });
-      window.cookiehub.on('deny', function(category) {
-        console.log('[CookieHub] ❌ Consent denied for: ' + category);
-        window.ConsentManager.updateConsent('rejected');
-        window.intentIQState = 'BLOCKED';
-        if (typeof updateDebugPanel === 'function') updateDebugPanel();
-      });
-      console.log('[CookieHub] Event listeners registered');
-    } else {
-      console.warn('[CookieHub] window.cookiehub not found on load');
-    }
+  // ============================================================
+  // CookieScript consent event listeners
+  // ============================================================
+  document.addEventListener('CookieScriptLoaded', function() {
+    console.log('[CookieScript] ✅ CMP loaded');
+    if (typeof checkConsentAndInitIIQ === 'function') checkConsentAndInitIIQ();
+  });
+
+  document.addEventListener('CookieScriptAccept', function() {
+    console.log('[CookieScript] ✅ User accepted consent');
+    window.ConsentManager.updateConsent('accepted');
+    window.intentIQState = 'CONSENT_GRANTED';
+    if (typeof checkConsentAndInitIIQ === 'function') checkConsentAndInitIIQ();
+    if (typeof updateDebugPanel === 'function') updateDebugPanel();
+  });
+
+  document.addEventListener('CookieScriptAcceptAll', function() {
+    console.log('[CookieScript] ✅ User accepted all');
+    window.ConsentManager.updateConsent('accepted');
+    window.intentIQState = 'CONSENT_GRANTED';
+    if (typeof checkConsentAndInitIIQ === 'function') checkConsentAndInitIIQ();
+    if (typeof updateDebugPanel === 'function') updateDebugPanel();
+  });
+
+  document.addEventListener('CookieScriptReject', function() {
+    console.log('[CookieScript] ❌ User rejected consent');
+    window.ConsentManager.updateConsent('rejected');
+    window.intentIQState = 'BLOCKED';
+    if (typeof updateDebugPanel === 'function') updateDebugPanel();
   });
 
   // Expose reset function for testing
